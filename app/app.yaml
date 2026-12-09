@@ -1,0 +1,25 @@
+command: ["python", "app.py"]
+env:
+  - name: CATALOG
+    value: main
+  - name: SCHEMA
+    value: netopt
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: SWEEP_JOB_ID
+    valueFrom: sweep-job
+  - name: PIPELINE_JOB_ID
+    valueFrom: pipeline-job
+  - name: LLM_ENDPOINT
+    valueFrom: llm
+  # Lakebase Postgres scenario registry (system of record, keyed by scenario_id)
+  - name: LAKEBASE_ENDPOINT
+    value: projects/netopt/branches/production/endpoints/primary
+  - name: PGHOST
+    value: <your-lakebase-endpoint-host>
+  - name: PGDATABASE
+    value: databricks_postgres
+  - name: REGISTRY_SCHEMA
+    value: network_studio
+  - name: GENIE_SPACE_ID
+    valueFrom: genie

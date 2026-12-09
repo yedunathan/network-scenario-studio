@@ -1,0 +1,7 @@
+databricks-sql-connector>=3.4
+databricks-sdk>=0.81
+highspy>=1.7
+pandas>=2.1
+numpy>=1.26
+pyarrow>=14
+psycopg[binary]>=3.1

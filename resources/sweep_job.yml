@@ -1,0 +1,21 @@
+resources:
+  jobs:
+    netopt_sweep:
+      name: "netopt · on-demand sensitivity sweep"
+      description: "Launched from the Scenario Studio app: grid of HiGHS solves distributed with Spark applyInPandas."
+      max_concurrent_runs: 3
+      parameters:
+        - {name: catalog, default: "${var.catalog}"}
+        - {name: schema, default: "${var.schema}"}
+        - {name: sweep_id, default: SW_ADHOC}
+        - {name: sweep_name, default: "Ad-hoc sweep"}
+        - {name: base_params, default: '{"tier1_markets": 25}'}
+        - {name: x_param, default: ecom_multiplier}
+        - {name: x_values, default: "1,1.5,2"}
+        - {name: y_param, default: ""}
+        - {name: y_values, default: ""}
+        - {name: requested_by, default: ""}
+      tasks:
+        - task_key: run_sweep
+          notebook_task:
+            notebook_path: ../src/04_run_sweep.py

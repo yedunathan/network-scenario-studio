@@ -1,0 +1,30 @@
+bundle:
+  name: network-scenario-studio
+
+variables:
+  catalog:
+    default: main
+  schema:
+    default: netopt
+  warehouse_id:
+    description: SQL warehouse the app and Genie query
+  genie_space_id:
+    description: Genie space created by genie/build_space.py
+
+include:
+  - resources/*.yml
+
+sync:
+  exclude:
+    - .venv/**
+    - _dl/**
+    - app/__pycache__/**
+
+targets:
+  demo:
+    default: true
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}
+    run_as:
+      user_name: ${workspace.current_user.userName}

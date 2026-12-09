@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Network Scenario Studio</title>
+  <link rel="stylesheet" href="/static/vendor/leaflet.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="brand">
+        <div class="wordmark"><span class="mark">NETWORK</span><span class="sub">PLANNING</span></div>
+        <div class="product">Network Scenario Studio</div>
+      </div>
+      <nav id="nav">
+        <a data-view="network"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Network</a>
+        <a data-view="studio"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Studio</a>
+        <a data-view="compare"><svg viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>Compare</a>
+        <a data-view="registry"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg>Registry</a>
+        <a data-view="lab"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15c3-1 4-6 7-7s4 2 6 1"/></svg>Sensitivity</a>
+        <a data-view="arch"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="5" rx="1"/><rect x="3" y="10" width="18" height="5" rx="1"/><rect x="3" y="17" width="18" height="4" rx="1"/></svg>How it works</a>
+      </nav>
+      <div class="nav-foot"><div id="data-status" class="status-dot">Connecting…</div></div>
+    </aside>
+    <main>
+      <header class="top">
+        <div>
+          <h1 id="page-title">Network</h1>
+          <p id="page-sub" class="sub"></p>
+        </div>
+        <div class="scen-pick" id="scen-pick">
+          <label>Viewing<select id="sel-active"></select></label>
+          <label>vs<select id="sel-ref"></select></label>
+        </div>
+      </header>
+      <section id="view"><div class="loading-big"><div class="spinner"></div><div>Loading the network baseline from Unity Catalog…</div></div></section>
+    </main>
+  </div>
+  <div id="toast"></div>
+  <script src="/static/vendor/echarts.min.js"></script>
+  <script src="/static/vendor/leaflet.js"></script>
+  <script src="/static/vendor/h3-js.umd.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

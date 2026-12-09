@@ -1,0 +1,37 @@
+resources:
+  apps:
+    network_scenario_studio:
+      name: network-scenario-studio
+      description: "Network Scenario Studio — differentiated service, DC/SFS flow, stress tests (HiGHS on Databricks)"
+      source_code_path: ../app
+      resources:
+        - name: sql-warehouse
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+        - name: sweep-job
+          job:
+            id: ${resources.jobs.netopt_sweep.id}
+            permission: CAN_MANAGE_RUN
+        - name: pipeline-job
+          job:
+            id: ${resources.jobs.netopt_end_to_end.id}
+            permission: CAN_MANAGE_RUN
+        - name: llm
+          serving_endpoint:
+            name: databricks-claude-sonnet-5-5
+            permission: CAN_QUERY
+        - name: runs-volume
+          uc_securable:
+            securable_full_name: main.netopt.raw
+            securable_type: VOLUME
+            permission: WRITE_VOLUME
+        - name: postgres
+          postgres:
+            branch: projects/netopt/branches/production
+            database: projects/netopt/branches/production/databases/databricks-postgres
+            permission: CAN_CONNECT_AND_CREATE
+        - name: genie
+          genie_space:
+            space_id: ${var.genie_space_id}
+            permission: CAN_RUN

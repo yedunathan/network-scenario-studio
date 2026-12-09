@@ -1,0 +1,50 @@
+state,state_name,pop_k
+AL,Alabama,5100
+AZ,Arizona,7400
+AR,Arkansas,3070
+CA,California,38900
+CO,Colorado,5880
+CT,Connecticut,3620
+DE,Delaware,1030
+DC,District of Columbia,680
+FL,Florida,22600
+GA,Georgia,11000
+ID,Idaho,1960
+IL,Illinois,12550
+IN,Indiana,6860
+IA,Iowa,3210
+KS,Kansas,2940
+KY,Kentucky,4530
+LA,Louisiana,4570
+ME,Maine,1400
+MD,Maryland,6180
+MA,Massachusetts,7000
+MI,Michigan,10040
+MN,Minnesota,5740
+MS,Mississippi,2940
+MO,Missouri,6200
+MT,Montana,1130
+NE,Nebraska,1980
+NV,Nevada,3190
+NH,New Hampshire,1400
+NJ,New Jersey,9290
+NM,New Mexico,2110
+NY,New York,19570
+NC,North Carolina,10840
+ND,North Dakota,780
+OH,Ohio,11790
+OK,Oklahoma,4050
+OR,Oregon,4230
+PA,Pennsylvania,12960
+RI,Rhode Island,1100
+SC,South Carolina,5370
+SD,South Dakota,920
+TN,Tennessee,7130
+TX,Texas,30500
+UT,Utah,3420
+VT,Vermont,650
+VA,Virginia,8720
+WA,Washington,7810
+WV,West Virginia,1770
+WI,Wisconsin,5910
+WY,Wyoming,580

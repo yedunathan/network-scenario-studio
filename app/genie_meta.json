@@ -1,0 +1,26 @@
+{
+ "title": "Network Scenario Studio \u00b7 Ask the network",
+ "description": "Answers questions about the retail network scenarios: service policies, stress tests, sensitivity sweeps, DC / ship-from-store / 2-day-air flows, node utilization, cost per order, the Lakebase scenario registry & decisions, e-com order history, and the out-of-stock recovery demo.",
+ "sample_questions": [
+  "Compare the demo scenarios on cost per order and 2-day coverage",
+  "What does a 2-day promise for the top 25 markets cost per year?",
+  "Which markets carry the cost of the 2-day promise?",
+  "Which DCs hit capacity when e-com grows 50%?",
+  "Which candidate fulfillment center saves the most under the combined stress?",
+  "What scenarios are proposed to leadership?",
+  "How much revenue does never-lose-the-demand recover?"
+ ],
+ "tables": [
+  "main.netopt.ecom_orders_daily",
+  "main.netopt.markets",
+  "main.netopt.nodes",
+  "main.netopt.oos_recovery_events",
+  "main.netopt.rate_card",
+  "main.netopt.scenario_flows",
+  "main.netopt.v_scenario_market_results",
+  "main.netopt.v_scenario_node_results",
+  "main.netopt.v_scenario_summary",
+  "main.netopt_registry.scenario_decision_log",
+  "main.netopt_registry.scenario_registry_current"
+ ]
+}

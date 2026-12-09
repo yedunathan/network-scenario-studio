@@ -1,0 +1,27 @@
+resources:
+  jobs:
+    netopt_end_to_end:
+      name: "netopt · build data + run scenarios"
+      description: "Network Scenario Studio (synthetic): build network & H3 demand, solve demo scenarios + sweeps with HiGHS, omnichannel recovery demo."
+      max_concurrent_runs: 1
+      schedule:                      # weekly network refresh: rebuild inputs, re-solve planning scenarios & sweeps
+        quartz_cron_expression: "0 0 5 ? * MON"
+        timezone_id: America/Chicago
+        pause_status: PAUSED
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+      tasks:
+        - task_key: build_network_data
+          notebook_task:
+            notebook_path: ../src/01_build_network_data.py
+        - task_key: run_scenarios
+          depends_on: [{task_key: build_network_data}]
+          notebook_task:
+            notebook_path: ../src/02_run_scenarios.py
+        - task_key: omnichannel_recovery
+          depends_on: [{task_key: build_network_data}]
+          notebook_task:
+            notebook_path: ../src/03_omnichannel_recovery.py
